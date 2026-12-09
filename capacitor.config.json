@@ -1,0 +1,19 @@
+{
+  "appId": "com.turaul.app",
+  "appName": "Tura ul",
+  "webDir": "www",
+  "backgroundColor": "#0c1424",
+  "android": {
+    "backgroundColor": "#0c1424"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tura",
+      "iconColor": "#E8B85E"
+    }
+  }
+}
