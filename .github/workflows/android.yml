@@ -59,8 +59,12 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
           "$BT"/zipalign -p -f 4 "$IN" aligned.apk
+          KS_PASS=$(printf '%s' "$KS_PASS" | LC_ALL=C grep -oE '[A-Za-z0-9]{12,}' | head -1)
+          KS_B64=$(printf '%s' "$KS_B64" | LC_ALL=C tr -d '[:space:]' | LC_ALL=C grep -oE '[A-Za-z0-9+/=]{500,}' | head -1)
+          export KS_PASS
+          echo "Длина пароля: ${#KS_PASS}, длина ключа: ${#KS_B64}"
           if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
-            echo "$KS_B64" | base64 -d > release.p12
+            printf '%s' "$KS_B64" | base64 -d > release.p12
           else
             echo "::warning::Нет секретов ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD. APK подписан временным ключом: обновлять поверх него не получится."
             KS_PASS=temporary-pass
