@@ -16,8 +16,8 @@ variants = {
   'bg': f'{W}{defs}{BG}</svg>',
   'splash': f'{W}{defs}<clipPath id="r"><rect width="512" height="512" rx="110"/></clipPath><g clip-path="url(#r)">{BG}{core}{band}</g></svg>',
 }
-pet = ''.join(f'<path d="M256 256 C226 214 232 160 256 134 C280 160 286 214 256 256Z" transform="rotate({k*360/7:.2f} 256 256)"/>' for k in range(7))
-variants['stat'] = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 96 320 320"><g fill="#fff">{pet}</g><circle cx="256" cy="256" r="14" fill="#fff"/></svg>'
+orn = re.search(r'<path id="orn"[^>]*/>', svg).group(0)
+variants['stat'] = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="146 120 220 220">{orn}</svg>'
 tmp = tempfile.mkdtemp()
 for k, v in variants.items():
     open(f'{tmp}/{k}.svg', 'w', encoding='utf-8').write(v)
