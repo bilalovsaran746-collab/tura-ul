@@ -2,7 +2,7 @@
 import { rmSync, mkdirSync, cpSync, existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www/fonts', { recursive: true });
-for (const f of ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png']) {
+for (const f of ['index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'quran.json']) {
   if (existsSync(f)) cpSync(f, `www/${f}`);
 }
 // Локальные шрифты вместо Google Fonts
